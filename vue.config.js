@@ -3,5 +3,11 @@ module.exports = defineConfig({
   transpileDependencies: true,
   publicPath: process.env.NODE_ENV === 'production'
     ? '/Portofolio/'
-    : '/'
+    : '/',
+  pages: {
+    index: {
+      entry: 'src/main.js',
+      title: 'Abdullah Hawwas | Full-Stack Developer',
+    },
+  },
 })
