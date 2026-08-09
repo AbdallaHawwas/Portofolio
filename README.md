@@ -226,13 +226,13 @@ Coming soon...
 ## 🌐 Live Portfolio
 
 **Portfolio:**
-`YOUR_PORTFOLIO_URL`
+`https://abdallahawwas.github.io/Portofolio/`
 
 **GitHub:**
-`YOUR_GITHUB_PROFILE_URL`
+`https://github.com/AbdallaHawwas`
 
 **LinkedIn:**
-`YOUR_LINKEDIN_PROFILE_URL`
+`https://www.linkedin.com/in/abdullah-mustafa-hawwas-935667205/`
 
 ---
 
