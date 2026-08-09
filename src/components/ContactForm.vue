@@ -1,11 +1,12 @@
 <template>
   <div class="ContactForm">
-    <form>
+    <form @submit.prevent="sendMessage">
       <input
         type="text"
         v-model="name"
         :class="[nameStatus]"
         placeholder="Name"
+        :disabled="isSubmitting"
       />
       <p class="warning" v-if="nameStatus == 'isFalse'">
         Sorry, this field is required
@@ -15,25 +16,36 @@
         v-model="email"
         :class="[emailStatus]"
         placeholder="E-Mail"
+        :disabled="isSubmitting"
       />
       <p class="warning" v-if="emailStatus == 'isFalse'">
         Sorry, invalid format here
       </p>
       <textarea
-        type="text"
         v-model="message"
         :class="[messageStatus]"
         placeholder="Message"
+        :disabled="isSubmitting"
       />
       <p class="warning" v-if="messageStatus == 'isFalse'">
         Sorry, this field is required
       </p>
-      <button @click.prevent="sendMessage">Send message</button>
+      <button type="submit" :disabled="isSubmitting">
+        {{ isSubmitting ? "Sending..." : "Send message" }}
+      </button>
+      <p class="feedback success" v-if="submitStatus === 'success'">
+        Thanks! Your message has been sent.
+      </p>
+      <p class="feedback error" v-if="submitStatus === 'error'">
+        Something went wrong. Please try again.
+      </p>
     </form>
   </div>
 </template>
 
 <script>
+import emailjs from "@emailjs/browser";
+
 export default {
   name: "ContactForm",
   data() {
@@ -44,53 +56,58 @@ export default {
       nameStatus: "",
       emailStatus: "",
       messageStatus: "",
+      isSubmitting: false,
+      submitStatus: "",
     };
   },
   methods: {
-    sendMessage() {
+    async sendMessage() {
+      this.submitStatus = "";
+
       if (this.name && this.validateEmail() && this.message) {
-        this.sendEmail(this.name, this.email, this.message);
-        this.name = "";
-        this.email = "";
-        this.message = "";
-        this.nameStatus = "";
-        this.emailStatus = "";
-        this.messageStatus = "";
+        this.isSubmitting = true;
+
+        try {
+          await emailjs.send(
+            process.env.VUE_APP_EMAILJS_SERVICE_ID,
+            process.env.VUE_APP_EMAILJS_TEMPLATE_ID,
+            {
+              from_name: this.name,
+              from_email: this.email,
+              message: this.message,
+              reply_to: this.email,
+            },
+            process.env.VUE_APP_EMAILJS_PUBLIC_KEY
+          );
+
+          this.name = "";
+          this.email = "";
+          this.message = "";
+          this.nameStatus = "";
+          this.emailStatus = "";
+          this.messageStatus = "";
+          this.submitStatus = "success";
+        } catch (error) {
+          console.error("EmailJS error:", error);
+          this.submitStatus = "error";
+        } finally {
+          this.isSubmitting = false;
+        }
       } else {
         this.validateName();
         this.validateMessage();
-        if (this.validateEmail()) {
-          this.emailStatus = "isValid";
-        } else {
-          this.emailStatus = "isFalse";
-        }
+        this.emailStatus = this.validateEmail() ? "isValid" : "isFalse";
       }
     },
     validateName() {
-      if (this.name) {
-        this.nameStatus = "isValid";
-      } else {
-        this.nameStatus = "isFalse";
-      }
+      this.nameStatus = this.name ? "isValid" : "isFalse";
     },
     validateEmail() {
       /* eslint-disable */
-      if (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(this.email)) {
-        return true;
-      } else {
-        console.log("email is false");
-        return false;
-      }
+      return /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(this.email);
     },
     validateMessage() {
-      if (this.message) {
-        this.messageStatus = "isValid";
-      } else {
-        this.messageStatus = "isFalse";
-      }
-    },
-    sendEmail(name, email, message) {
-      console.log(name, email, message);
+      this.messageStatus = this.message ? "isValid" : "isFalse";
     },
   },
 };
@@ -111,7 +128,6 @@ input {
   background-color: transparent;
   border: none;
   border-bottom: 1px solid white;
-  text-transform: uppercase;
   outline: none;
 }
 input:focus {
@@ -133,7 +149,6 @@ textarea {
   background-color: transparent;
   border: none;
   border-bottom: 1px solid white;
-  text-transform: uppercase;
   outline: none;
 }
 
@@ -158,5 +173,25 @@ textarea:focus {
   font-weight: 500;
   font-size: 12px;
   line-height: 16px;
+}
+
+.feedback {
+  margin-top: 16px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.success {
+  color: #4ee1a0;
+}
+
+.error {
+  color: #ff6f5b;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 </style>
