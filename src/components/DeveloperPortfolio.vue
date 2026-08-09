@@ -1,231 +1,345 @@
 <template>
-  <div>
+  <div class="portfolio">
     <div class="container">
+      <!-- Header -->
       <header>
-        <div>
-          <h3 class="company">adamkeyes</h3>
+        <div class="header-content">
+          <h3 class="company">Abdullah Hawwas</h3>
+
           <div class="icons">
-            <img src="../assets/images/icon-github.svg" alt="Icon GitHub" />
-            <img
-              src="../assets/images/icon-frontend-mentor.svg"
-              alt="Icon Frontend Mentor"
-            />
-            <img src="../assets/images/icon-linkedin.svg" alt="Icon LinkedIn" />
-            <img src="../assets/images/icon-twitter.svg" alt="Icon Twitter" />
+            <a
+              href="https://github.com/AbdallaHawwas"
+              aria-label="GitHub"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="../assets/images/icon-github.svg"
+                alt="GitHub"
+              />
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/abdullah-mustafa-hawwas-935667205/"
+              aria-label="LinkedIn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="../assets/images/icon-linkedin.svg"
+                alt="LinkedIn"
+              />
+            </a>
+
+            <a
+              href="https://wa.me/201096913514"
+              aria-label="WhatsApp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="../assets/images/icon-whatsapp.svg"
+                alt="WhatsApp"
+              />
+            </a>
           </div>
         </div>
       </header>
+
+      <!-- Background Decorations -->
       <div class="background">
         <img
           src="../assets/images/pattern-circle.svg"
-          alt="Pattern Circle"
+          alt=""
           class="pattern-circle"
         />
+
         <div>
           <img
             src="../assets/images/pattern-rings.svg"
-            alt="Pattern Rings"
+            alt=""
             class="pattern-rings"
           />
+
           <img
             src="../assets/images/pattern-rings.svg"
-            alt="Pattern Rings"
+            alt=""
             class="pattern-rings"
           />
+
           <img
             src="../assets/images/pattern-rings.svg"
-            alt="Pattern Rings"
+            alt=""
             class="pattern-rings"
           />
         </div>
       </div>
 
-      <div class="hero">
+      <!-- Hero -->
+      <section class="hero">
         <div class="image-profile">
           <img
             src="../assets/images/pattern-circle.svg"
-            alt="Pattern Circle"
+            alt=""
             class="pattern-circle-desktop"
           />
         </div>
+
         <div class="hero-text">
-          <h1>Nice to meet you! I'm <span>Adam Keyes</span>.</h1>
+          <span class="eyebrow">LARAVEL · VUE.JS · REST APIs</span>
+
+          <h1>
+            Hi, I'm
+            <span>Abdullah Hawwas</span>.
+            <br />
+            I build scalable web applications and business systems.
+          </h1>
+
           <p>
-            Based in the UK, I'm a front-end developer passionate about building
-            accessible web apps that users love.
+            I'm a Full-Stack Developer based in Egypt, specializing in
+            Laravel, Vue.js, REST APIs, SaaS applications, and custom
+            business systems. I turn complex business requirements into
+            reliable, maintainable web solutions.
           </p>
-          <button>Contact me</button>
+
+          <a href="#contact" class="primary-button">
+            Contact Me
+          </a>
         </div>
-      </div>
+      </section>
+
       <hr />
-      <div class="stack">
-        <ul>
-          <li>
-            <h2>HTML</h2>
-            <p>4 Years Experience</p>
-          </li>
-          <li>
-            <h2>CSS</h2>
-            <p>4 Years Experience</p>
-          </li>
-          <li>
-            <h2>Javascript</h2>
-            <p>4 Years Experience</p>
-          </li>
-          <li>
-            <h2>Accessiblility</h2>
-            <p>4 Years Experience</p>
-          </li>
-          <li>
-            <h2>React</h2>
-            <p>3 Years Experience</p>
-          </li>
-          <li>
-            <h2>Sass</h2>
-            <p>3 Years Experience</p>
-          </li>
-        </ul>
-      </div>
-      <hr class="hr-projects" />
-      <div class="projects">
-        <div class="inline">
-          <h1>Projects</h1>
-          <button>Contact me</button>
+
+      <!-- Skills -->
+      <section class="stack">
+        <div class="section-heading">
+          <span>01</span>
+          <h2>Technical Expertise</h2>
         </div>
+
         <ul>
           <li>
-            <div class="thumbnail-project" id="tp1" />
-            <div class="overlay">
-              <div class="learn-more-overlay">
-                <button>View Project</button><br />
-                <button>View Code</button>
-              </div>
-            </div>
-            <h3>Design portfolio</h3>
-            <ul>
-              <li>HTML</li>
-              <li>CSS</li>
-            </ul>
-            <div class="learn-more">
-              <button>View Project</button><button>View Code</button>
-            </div>
+            <h3>PHP & Laravel</h3>
+            <p>Backend Development</p>
           </li>
+
           <li>
-            <div class="thumbnail-project" id="tp2" />
-            <div class="overlay">
-              <div class="learn-more-overlay">
-                <button>View Project</button><br />
-                <button>View Code</button>
-              </div>
-            </div>
-            <h3>E-learning landing page</h3>
-            <ul>
-              <li>HTML</li>
-              <li>CSS</li>
-            </ul>
-            <div class="learn-more">
-              <button>View Project</button><button>View Code</button>
-            </div>
+            <h3>Vue.js</h3>
+            <p>Frontend Development</p>
           </li>
+
           <li>
-            <div class="thumbnail-project" id="tp3" />
-            <div class="overlay">
-              <div class="learn-more-overlay">
-                <button>View Project</button><br />
-                <button>View Code</button>
-              </div>
-            </div>
-            <h3>Todo web app</h3>
-            <ul>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>Javascript</li>
-            </ul>
-            <div class="learn-more">
-              <button>View Project</button><button>View Code</button>
-            </div>
+            <h3>REST APIs</h3>
+            <p>API Architecture</p>
           </li>
+
           <li>
-            <div class="thumbnail-project" id="tp4" />
-            <div class="overlay">
-              <div class="learn-more-overlay">
-                <button>View Project</button><br />
-                <button>View Code</button>
-              </div>
-            </div>
-            <h3>Entertainment web app</h3>
-            <ul>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>Javascript</li>
-            </ul>
-            <div class="learn-more">
-              <button>View Project</button><button>View Code</button>
-            </div>
+            <h3>MySQL</h3>
+            <p>Database Design</p>
           </li>
+
           <li>
-            <div class="thumbnail-project" id="tp5" />
-            <div class="overlay">
-              <div class="learn-more-overlay">
-                <button>View Project</button><br />
-                <button>View Code</button>
-              </div>
-            </div>
-            <h3>Memory Game</h3>
-            <ul>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>Javascript</li>
-            </ul>
-            <div class="learn-more">
-              <button>View Project</button><button>View Code</button>
-            </div>
+            <h3>JavaScript</h3>
+            <p>Modern Web Applications</p>
           </li>
+
           <li>
-            <div class="thumbnail-project" id="tp6" />
+            <h3>WordPress</h3>
+            <p>Custom Development</p>
+          </li>
+        </ul>
+      </section>
+
+      <hr class="hr-projects" />
+
+      <!-- Projects -->
+      <section class="projects">
+        <div class="inline">
+          <div>
+            <span class="section-number">02</span>
+            <h2>Featured Projects</h2>
+          </div>
+
+          <a href="#contact" class="text-button">
+            Contact Me
+          </a>
+        </div>
+
+        <p class="projects-intro">
+          A selection of business applications, SaaS platforms,
+          APIs, and web systems built with Laravel, Vue.js and modern
+          web technologies.
+        </p>
+
+        <ul>
+          <!-- Project 01 -->
+          <li
+            v-for="project in projects"
+            :key="project.id"
+            class="project-card"
+          >
+            <div
+              class="thumbnail-project"
+              :id="`tp${project.id}`"
+              :style="{
+                backgroundImage: `url(${project.image})`
+              }"
+            ></div>
+
             <div class="overlay">
               <div class="learn-more-overlay">
-                <button>View Project</button><br />
-                <button>View Code</button>
+                <a
+                  v-if="project.demo"
+                  :href="project.demo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-button"
+                >
+                  View Project
+                </a>
+
+                <a
+                  v-if="project.github"
+                  :href="project.github"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-button"
+                >
+                  View Code
+                </a>
+
+                <button
+                  type="button"
+                  class="project-button"
+                  @click="openCaseStudy(project)"
+                >
+                  Case Study
+                </button>
               </div>
             </div>
-            <h3>Art gallery showcase</h3>
-            <ul>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>Javascript</li>
-            </ul>
-            <div class="learn-more">
-              <button>View Project</button><button>View Code</button>
+
+            <div class="project-content">
+              <span class="project-number">
+                {{ String(project.id).padStart(2, "0") }}
+              </span>
+
+              <h3>{{ project.title }}</h3>
+
+              <p class="project-description">
+                {{ project.description }}
+              </p>
+
+              <ul class="project-technologies">
+                <li
+                  v-for="technology in project.technologies"
+                  :key="technology"
+                >
+                  {{ technology }}
+                </li>
+              </ul>
+
+              <div class="learn-more">
+                <a
+                  v-if="project.demo"
+                  :href="project.demo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View Project
+                </a>
+
+                <a
+                  v-if="project.github"
+                  :href="project.github"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View Code
+                </a>
+
+                <button
+                  type="button"
+                  @click="openCaseStudy(project)"
+                >
+                  Case Study
+                </button>
+              </div>
             </div>
           </li>
         </ul>
-      </div>
+      </section>
     </div>
-    <div class="contact">
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
       <div class="contact-text">
         <div>
-          <h1>Contact</h1>
+          <span class="section-number">03</span>
+
+          <h2>Let's work together</h2>
+
           <p>
-            I would love to hear about your project and how I could help. Please
-            fill in the form, and I'll get back to you as soon as possible.
+            Have a business idea, existing application, or technical
+            challenge? I'd love to hear about it and discuss how I can
+            help turn it into a reliable web solution.
           </p>
+
+          <div class="contact-services">
+            <span>Laravel Development</span>
+            <span>Vue.js Applications</span>
+            <span>REST APIs</span>
+            <span>SaaS Development</span>
+            <span>Business Systems</span>
+          </div>
         </div>
+
         <ContactForm />
       </div>
+
       <hr class="hr-bottom" />
-    </div>
+    </section>
+
+    <!-- Footer -->
     <footer>
       <div>
-        <h3>adamkeyes</h3>
+        <h3>Abdullah Hawwas</h3>
+
         <div class="icons">
-          <img src="../assets/images/icon-github.svg" alt="Icon GitHub" />
-          <img
-            src="../assets/images/icon-frontend-mentor.svg"
-            alt="Icon Frontend Mentor"
-          />
-          <img src="../assets/images/icon-linkedin.svg" alt="Icon LinkedIn" />
-          <img src="../assets/images/icon-twitter.svg" alt="Icon Twitter" />
+          <a
+            href="https://github.com/AbdallaHawwas"
+            aria-label="GitHub"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="../assets/images/icon-github.svg"
+              alt="GitHub"
+            />
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/abdullah-mustafa-hawwas-935667205/"
+            aria-label="LinkedIn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="../assets/images/icon-linkedin.svg"
+              alt="LinkedIn"
+            />
+          </a>
+
+          <a
+            href="https://wa.me/201096913514"
+            aria-label="WhatsApp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="../assets/images/icon-whatsapp.svg"
+              alt="WhatsApp"
+            />
+          </a>
         </div>
       </div>
     </footer>
@@ -237,33 +351,199 @@ import ContactForm from "./ContactForm.vue";
 
 export default {
   name: "DeveloperPortfolio",
+
   components: {
     ContactForm,
   },
+
   data() {
     return {
       msg: [],
       validEmail: {},
+
+      /*
+       * Keep these URLs empty until the real
+       * project/demo/repository URLs are available.
+       */
+      projects: [
+        {
+          id: 1,
+          title: "Vehicle Rental & Booking Platform",
+          description:
+            "A business-focused rental and booking platform designed around complex booking workflows and application management.",
+          technologies: [
+            "Laravel",
+            "Vue.js",
+            "MySQL",
+            "REST API",
+          ],
+          image:
+            "../assets/images/thumbnail-project-1-small.webp",
+          demo: "",
+          github: "",
+        },
+
+        {
+          id: 2,
+          title: "Power Bank Rental Platform",
+          description:
+            "A rental platform for managing power bank rental operations, users, transactions, and business workflows.",
+          technologies: [
+            "Laravel",
+            "Vue.js",
+            "REST API",
+            "MySQL",
+          ],
+          image:
+            "../assets/images/thumbnail-project-2-small.webp",
+          demo: "",
+          github: "",
+        },
+
+        {
+          id: 3,
+          title: "E-Commerce Platform",
+          description:
+            "An online commerce solution focused on products, customers, orders, and the operational side of an online store.",
+          technologies: [
+            "Laravel",
+            "Vue.js",
+            "MySQL",
+            "REST API",
+          ],
+          image:
+            "../assets/images/thumbnail-project-3-small.webp",
+          demo: "",
+          github: "",
+        },
+
+        {
+          id: 4,
+          title: "Educational Management System",
+          description:
+            "A management system for educational and academy workflows with structured users, roles, permissions, and administration.",
+          technologies: [
+            "Laravel",
+            "Vue.js",
+            "MySQL",
+            "RBAC",
+          ],
+          image:
+            "../assets/images/thumbnail-project-4-small.webp",
+          demo: "",
+          github: "",
+        },
+
+        {
+          id: 5,
+          title: "Warehouse & Inventory API",
+          description:
+            "A backend-focused inventory and warehouse API designed for structured data management and integration with frontend applications.",
+          technologies: [
+            "Laravel",
+            "REST API",
+            "MySQL",
+            "Authentication",
+          ],
+          image:
+            "../assets/images/thumbnail-project-5-small.webp",
+          demo: "",
+          github: "",
+        },
+
+        {
+          id: 6,
+          title: "Business & Marketplace Platform",
+          description:
+            "A business-oriented web platform focused on managing users, products or services, and core operational workflows.",
+          technologies: [
+            "Laravel",
+            "Vue.js",
+            "MySQL",
+            "JavaScript",
+          ],
+          image:
+            "../assets/images/thumbnail-project-6-small.webp",
+          demo: "",
+          github: "",
+        },
+      ],
     };
   },
+
   methods: {
     validateAll() {
       this.validateEmail();
-      return;
     },
+
     validateEmail() {
-      /* eslint-disable */
-      if (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(this.email)) {
+      /*
+       * Kept for compatibility with the existing component.
+       */
+      if (/^\w+([-]?\w+)*@\w+([-]?\w+)*(\.\w{2,3})+$/.test(
+          this.email
+        )
+      ) {
         this.validEmail = true;
       } else {
         this.validEmail = false;
       }
+    },
+
+    openCaseStudy(project) {
+      /*
+       * Temporary behavior.
+       *
+       * Later we can replace this with:
+       * - Vue Router route
+       * - Project modal
+       * - Dedicated Case Study page
+       */
+      console.log("Opening case study:", project.title);
     },
   },
 };
 </script>
 
 <style scoped>
+/* ================================
+   Base
+================================ */
+
+.portfolio {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.container {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.background {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* ================================
+   Background
+================================ */
+
 .pattern-circle {
   position: absolute;
   top: 254px;
@@ -273,43 +553,77 @@ export default {
 .pattern-circle-desktop {
   display: none;
 }
+
 .pattern-rings {
   position: absolute;
   width: 530px;
   height: 129px;
 }
+
 .pattern-rings:nth-child(1) {
   top: 124px;
   left: -350px;
 }
+
 .pattern-rings:nth-child(2) {
-  top: 1515px;
+  top: 1700px;
   right: -350px;
 }
+
 .pattern-rings:nth-child(3) {
   bottom: 140px;
   left: -350px;
 }
 
+/* ================================
+   Header
+================================ */
+
 header {
   position: absolute;
-  width: 100vw;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 100%;
   display: flex;
   justify-content: center;
+  z-index: 10;
 }
 
-header > div {
-  width: 154px;
-  height: 72px;
-}
-.company {
-  height: 32px;
-}
-.icons {
-  height: 20px;
+.header-content {
+  width: 100%;
+  padding: 20px 16px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
+
+.company {
+  margin: 0;
+  font-size: 20px;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.icons img {
+  width: 20px;
+  height: 20px;
+  transition: opacity 0.2s ease;
+}
+
+.icons a:hover img {
+  opacity: 0.65;
+}
+
+/* ================================
+   Hero
+================================ */
+
 .image-profile {
   width: 174px;
   height: 383px;
@@ -318,173 +632,345 @@ header > div {
   background-repeat: no-repeat;
   margin: auto;
 }
+
+.hero {
+  position: relative;
+}
+
+.hero-text {
+  padding: 40px 16px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.hero-text h1 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.hero-text h1 span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.hero-text p {
+  max-width: 600px;
+  margin: 24px 0;
+  line-height: 1.7;
+}
+
+.primary-button,
+.text-button,
+.project-button,
+.learn-more a,
+.learn-more button {
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.primary-button {
+  display: inline-block;
+  margin-top: 10px;
+}
+
+/* ================================
+   Sections
+================================ */
+
 hr {
   margin: 80px 16px;
 }
-ul {
-  padding: 0px;
-  list-style-type: none;
+
+.section-heading,
+.inline > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
+
+.section-heading span,
+.section-number {
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  opacity: 0.6;
+}
+
+.stack {
+  margin: 0 16px;
+}
+
+.stack h2,
+.projects h2,
+.contact h2 {
+  margin: 0;
+}
+
+.stack > ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.stack > ul > li {
+  width: 50%;
+  margin-bottom: 30px;
+}
+
+.stack h3 {
+  margin-bottom: 8px;
+}
+
+.stack p {
+  margin: 0;
+  opacity: 0.7;
+}
+
+/* ================================
+   Projects
+================================ */
+
 .projects {
   text-align: start;
-  margin: 0px 16px;
+  margin: 0 16px;
 }
+
+.projects-intro {
+  max-width: 700px;
+  margin: 24px 0 45px;
+  line-height: 1.7;
+  opacity: 0.75;
+}
+
 .inline {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.learn-more {
-  display: flex;
-  margin-top: 20px;
-  margin-bottom: 40px;
-}
-.learn-more > button {
-  margin-right: 30px;
+.projects > ul {
+  margin-top: 40px;
 }
 
-.projects > ul > li > ul {
-  display: flex;
-  margin-bottom: 16px;
+.project-card {
+  position: relative;
+  margin-bottom: 60px;
 }
-.projects > ul > li > ul > li {
-  margin-right: 16px;
-}
+
 .thumbnail-project {
   width: 100%;
   height: 253px;
   background-size: cover;
   background-repeat: no-repeat;
+  background-position: center;
 }
-#tp1 {
-  background-image: url("../assets/images/thumbnail-project-1-small.webp");
+
+.project-content {
+  position: relative;
+  padding-top: 18px;
 }
-#tp2 {
-  background-image: url("../assets/images/thumbnail-project-2-small.webp");
+
+.project-number {
+  font-size: 12px;
+  letter-spacing: 2px;
+  opacity: 0.5;
 }
-#tp3 {
-  background-image: url("../assets/images/thumbnail-project-3-small.webp");
+
+.project-content h3 {
+  margin: 8px 0;
+  font-size: 24px;
 }
-#tp4 {
-  background-image: url("../assets/images/thumbnail-project-4-small.webp");
+
+.project-description {
+  max-width: 600px;
+  line-height: 1.6;
+  opacity: 0.75;
 }
-#tp5 {
-  background-image: url("../assets/images/thumbnail-project-5-small.webp");
+
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 16px 0;
 }
-#tp6 {
-  background-image: url("../assets/images/thumbnail-project-6-small.webp");
+
+.project-technologies li {
+  font-size: 14px;
+  opacity: 0.75;
 }
+
+.learn-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.overlay {
+  display: none;
+}
+
+/* ================================
+   Contact
+================================ */
+
 .contact {
   background-color: #242424;
-  padding: 60px 16px;
+  padding: 70px 16px;
+  position: relative;
 }
+
+.contact-text {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.contact-text > div {
+  margin-bottom: 40px;
+}
+
+.contact h2 {
+  margin-top: 10px;
+  font-size: 36px;
+}
+
+.contact p {
+  line-height: 1.7;
+  max-width: 550px;
+  opacity: 0.8;
+}
+
+.contact-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: 25px;
+}
+
+.contact-services span {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ================================
+   Footer
+================================ */
 
 footer {
   background-color: #242424;
   width: 100%;
-  margin-top: -100px;
-  height: 160px;
-  display: flex;
-  justify-content: center;
+  padding: 30px 16px 50px;
 }
+
+footer > div {
+  max-width: 1110px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer h3 {
+  margin: 0;
+}
+
+/* ================================
+   Tablet
+================================ */
 
 @media screen and (min-width: 700px) {
   .container {
     margin: 30px;
   }
+
   header {
-    width: calc(100vw - 60px);
-    max-width: 1110px;
-    z-index: 1;
-  }
-  header > div {
     width: 100%;
-    max-width: 1110px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    max-width: 100%;
+  }
+
+  .header-content {
+    padding: 0;
   }
 
   .icons {
-    height: 25px;
-    width: 200px;
+    gap: 25px;
   }
+
   .image-profile {
     width: 322px;
     height: 600px;
     background-image: url("../assets/images/image-profile-tablet.webp");
-    background-size: cover;
-    background-repeat: no-repeat;
     position: absolute;
     top: 0;
     right: 0;
     z-index: 0;
   }
+
   .hero {
     width: 75%;
     padding-top: 150px;
   }
+
   .hero-text {
-    position: relative;
+    padding: 0;
   }
-  .pattern-circle {
-    z-index: 1;
-    top: 470px;
+
+  .hero-text h1 {
+    font-size: 55px;
   }
-  .stack > ul {
-    display: flex;
-    flex-wrap: wrap;
-  }
+
   .stack > ul > li {
     width: 50%;
   }
-  .hr-projects {
-    display: none;
-  }
+
   .projects > ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
   }
-  .projects > ul > li {
-    width: 342px;
+
+  .project-card {
+    width: 48%;
   }
+
   .contact {
     display: flex;
     justify-content: center;
-    text-align: center;
-  }
-  .contact-text {
-    max-width: 445px;
-  }
-  footer {
-    padding: 100px 30px 0px 30px;
-    width: calc(100vw - 60px);
-  }
-  footer > div {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .hr-bottom {
-    position: absolute;
-    width: calc(100vw - 60px);
-    left: 15px;
-    bottom: 50px;
   }
 }
+
+/* ================================
+   Desktop
+================================ */
+
 @media screen and (min-width: 1200px) {
   .container {
     width: 1110px;
     margin-left: auto;
     margin-right: auto;
   }
-  .header > div {
-    margin: 0;
-    max-width: 1110px;
+
+  .header-content {
+    max-width: 100%;
   }
+
   .hero {
     width: 100%;
     display: flex;
@@ -493,89 +979,104 @@ footer {
     padding-top: 0;
     margin-top: -30px;
   }
+
   .image-profile {
     width: 445px;
     height: 720px;
     background-image: url("../assets/images/image-profile-desktop.webp");
-    background-size: cover;
-    background-repeat: no-repeat;
     position: relative;
     margin: 0;
   }
 
   .hero-text {
-    width: 445px;
+    width: 600px;
     margin-top: 130px;
   }
-  .hero-text > h1 {
-    width: 800px;
+
+  .hero-text h1 {
+    max-width: 100%;
+    font-size: 68px;
   }
+
+  .hero-text p {
+    font-size: 18px;
+  }
+
   .pattern-circle {
     display: none;
   }
+
   .pattern-circle-desktop {
     display: block;
     margin-top: 530px;
     margin-left: -60px;
   }
+
   .pattern-rings:nth-child(1) {
     top: 124px;
     left: -150px;
   }
-  .icons {
-    margin-right: 30px;
-  }
+
   .projects > ul > li {
     width: 530px;
-    margin-bottom: 60px;
+    margin-bottom: 70px;
   }
+
   .thumbnail-project {
     height: 400px;
   }
+
   .learn-more {
     display: none;
   }
+
   .overlay {
     position: absolute;
     margin-top: -400px;
     width: 530px;
     height: 400px;
-    background-color: #000000;
+    background-color: #000;
     opacity: 0;
     z-index: 1;
     display: flex;
     justify-content: center;
     align-items: center;
+    transition: opacity 0.25s ease;
   }
+
   .learn-more-overlay {
-    display: block;
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
   }
-  .learn-more-overlay > button {
-    margin: 20px;
+
+  .project-card:hover .overlay {
+    opacity: 0.85;
   }
-  .overlay:hover {
-    opacity: 0.75;
+
+  .contact {
+    padding: 100px 30px;
   }
+
   .contact-text {
-    text-align: left;
     width: 1110px;
     max-width: 1110px;
     display: flex;
     justify-content: space-between;
+    gap: 100px;
   }
+
   .contact-text > div {
     width: 445px;
   }
 
-  .hr-bottom {
-    width: 1110px;
-    left: auto;
+  .contact h2 {
+    font-size: 48px;
   }
 
-  footer > div {
-    margin: 0;
-    width: 1110px;
+  footer {
+    padding: 40px 30px 60px;
   }
 }
 </style>

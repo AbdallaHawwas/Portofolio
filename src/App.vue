@@ -14,6 +14,12 @@ export default {
 </script>
 
 <style>
+html,
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
 @font-face {
   font-family: "SpaceGrotesk";
   src: local("SpaceGrotesk"),
@@ -30,8 +36,9 @@ export default {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100vw;
-  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 h1 {

@@ -49,7 +49,7 @@ export default {
   methods: {
     sendMessage() {
       if (this.name && this.validateEmail() && this.message) {
-        alert("valid data");
+        this.sendEmail(this.name, this.email, this.message);
         this.name = "";
         this.email = "";
         this.message = "";
@@ -88,6 +88,9 @@ export default {
       } else {
         this.messageStatus = "isFalse";
       }
+    },
+    sendEmail(name, email, message) {
+      console.log(name, email, message);
     },
   },
 };
