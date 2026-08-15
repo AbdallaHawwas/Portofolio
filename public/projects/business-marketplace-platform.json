@@ -1,0 +1,21 @@
+{
+  "slug": "business-marketplace-platform",
+  "id": 6,
+  "title": "Business & Marketplace Platform",
+  "description": "A business-oriented web platform focused on managing users, products or services, and core operational workflows.",
+  "technologies": ["Laravel", "Vue.js", "MySQL", "JavaScript"],
+  "images": [
+  ],
+  "demo": "",
+  "github": "",
+  "caseStudy": {
+    "overview": "A marketplace-style business platform for managing vendors, listings, users, and day-to-day operational workflows in a single web application.",
+    "problem": "The client required a platform to connect business users with products or services while maintaining control over listings, accounts, and core marketplace operations.",
+    "solution": "Built a Laravel and Vue.js platform with user management, listing workflows, search and filtering, and admin tooling. The backend uses service classes and REST endpoints to keep business logic maintainable.",
+    "outcomes": [
+      "End-to-end marketplace workflows from listing to management",
+      "Scalable user and content management for administrators",
+      "Clean separation between API services and frontend presentation"
+    ]
+  }
+}

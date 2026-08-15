@@ -1,0 +1,110 @@
+{
+  "slug": "vehicle-rental-booking-platform",
+  "id": 1,
+  "title": "Vehicle Rental & Booking Platform",
+  "description": "A business-focused rental and booking platform designed around complex booking workflows and application management.",
+  "technologies": ["Laravel", "Vue.js", "MySQL", "REST API"],
+  "images": [
+    {
+      "src": "projects/vehicle-rental-booking-platform/desktop/01-home.png",
+      "main": true,
+      "alt": "Vehicle rental platform home page"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/desktop/02-fleet.png",
+      "alt": "Fleet browsing page"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/desktop/03-vehicle-toyota-rav4.png",
+      "alt": "Vehicle details page — Toyota RAV4"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/desktop/04-booking-cart.png",
+      "alt": "Booking cart"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/desktop/05-login.png",
+      "alt": "Customer login page"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/desktop/06-register.png",
+      "alt": "Customer registration page"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/desktop/07-admin-login.png",
+      "alt": "Admin login page"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/desktop/08-admin-dashboard.png",
+      "alt": "Admin dashboard"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/desktop/09-admin-vehicles.png",
+      "alt": "Admin vehicles list"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/desktop/10-admin-vehicle-edit.png",
+      "alt": "Admin vehicle edit form"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/desktop/11-admin-vehicle-create.png",
+      "alt": "Admin vehicle create form"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/mobile/01-home.png",
+      "alt": "Mobile home page"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/mobile/02-fleet.png",
+      "alt": "Mobile fleet browsing page"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/mobile/03-vehicle-toyota-rav4.png",
+      "alt": "Mobile vehicle details page — Toyota RAV4"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/mobile/04-booking-cart.png",
+      "alt": "Mobile booking cart"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/mobile/05-login.png",
+      "alt": "Mobile customer login page"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/mobile/06-register.png",
+      "alt": "Mobile customer registration page"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/mobile/07-admin-login.png",
+      "alt": "Mobile admin login page"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/mobile/08-admin-dashboard.png",
+      "alt": "Mobile admin dashboard"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/mobile/09-admin-vehicles.png",
+      "alt": "Mobile admin vehicles list"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/mobile/10-admin-vehicle-edit.png",
+      "alt": "Mobile admin vehicle edit form"
+    },
+    {
+      "src": "projects/vehicle-rental-booking-platform/mobile/11-admin-vehicle-create.png",
+      "alt": "Mobile admin vehicle create form"
+    }
+  ],
+  "demo": "",
+  "github": "",
+  "caseStudy": {
+    "overview": "A full-stack vehicle rental and booking platform built to handle multi-step reservation workflows, fleet management, and customer-facing booking experiences.",
+    "problem": "The client needed a centralized system to replace manual booking processes, reduce scheduling conflicts, and give administrators visibility over fleet availability and rental applications.",
+    "solution": "Built a Laravel backend with REST APIs and a Vue.js frontend. The platform supports booking lifecycle management, application review workflows, role-based access, and structured reporting for business operations.",
+    "outcomes": [
+      "Streamlined end-to-end booking workflows from request to confirmation",
+      "Centralized fleet and application management for administrators",
+      "Scalable API layer ready for future mobile or third-party integrations"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "power-bank-rental-platform",
+  "id": 2,
+  "title": "Power Bank Rental Platform",
+  "description": "A rental platform for managing power bank rental operations, users, transactions, and business workflows.",
+  "technologies": ["Laravel", "Vue.js", "REST API", "MySQL"],
+  "images": [
+  ],
+  "demo": "",
+  "github": "",
+  "caseStudy": {
+    "overview": "A SaaS-style rental platform for power bank operations, covering user accounts, device inventory, rental transactions, and operational dashboards.",
+    "problem": "Managing power bank rentals across locations required tracking device status, user sessions, payments, and support workflows in one reliable system.",
+    "solution": "Developed a Laravel API with Vue.js admin and customer interfaces. The system handles rental sessions, device availability, transaction history, and business reporting with a modular service-oriented backend.",
+    "outcomes": [
+      "Unified rental operations across users, devices, and transactions",
+      "Real-time visibility into device availability and rental status",
+      "Maintainable architecture supporting future feature expansion"
+    ]
+  }
+}

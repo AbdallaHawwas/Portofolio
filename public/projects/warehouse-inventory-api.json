@@ -1,0 +1,21 @@
+{
+  "slug": "warehouse-inventory-api",
+  "id": 5,
+  "title": "Warehouse & Inventory API",
+  "description": "A backend-focused inventory and warehouse API designed for structured data management and integration with frontend applications.",
+  "technologies": ["Laravel", "REST API", "MySQL", "Authentication"],
+  "images": [
+  ],
+  "demo": "",
+  "github": "",
+  "caseStudy": {
+    "overview": "A backend API for warehouse and inventory management, built to serve frontend clients and external integrations with consistent, authenticated endpoints.",
+    "problem": "Inventory data was scattered across tools, making it difficult to maintain accurate stock levels and expose reliable data to client applications.",
+    "solution": "Designed a Laravel REST API with token-based authentication, structured inventory models, stock movement tracking, and validation layers for all write operations.",
+    "outcomes": [
+      "Centralized inventory data accessible via documented REST endpoints",
+      "Authentication and validation protecting critical stock operations",
+      "Integration-ready API for web and future mobile clients"
+    ]
+  }
+}

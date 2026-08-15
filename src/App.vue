@@ -1,15 +1,10 @@
 <template>
-  <DeveloperPortfolio />
+  <router-view />
 </template>
 
 <script>
-import DeveloperPortfolio from "./components/DeveloperPortfolio.vue";
-
 export default {
   name: "App",
-  components: {
-    DeveloperPortfolio,
-  },
 };
 </script>
 

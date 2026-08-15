@@ -213,7 +213,7 @@
                   class="project-button"
                   @click="openCaseStudy(project)"
                 >
-                  Case Study
+                  Read More
                 </button>
               </div>
             </div>
@@ -348,6 +348,7 @@
 
 <script>
 import ContactForm from "./ContactForm.vue";
+import { fetchAllProjects } from "@/utils/projects";
 
 export default {
   name: "DeveloperPortfolio",
@@ -360,115 +361,19 @@ export default {
     return {
       msg: [],
       validEmail: {},
-
-      /*
-       * Keep these URLs empty until the real
-       * project/demo/repository URLs are available.
-       */
-      projects: [
-        {
-          id: 1,
-          title: "Vehicle Rental & Booking Platform",
-          description:
-            "A business-focused rental and booking platform designed around complex booking workflows and application management.",
-          technologies: [
-            "Laravel",
-            "Vue.js",
-            "MySQL",
-            "REST API",
-          ],
-          image:
-            "../assets/images/thumbnail-project-1-small.webp",
-          demo: "",
-          github: "",
-        },
-
-        {
-          id: 2,
-          title: "Power Bank Rental Platform",
-          description:
-            "A rental platform for managing power bank rental operations, users, transactions, and business workflows.",
-          technologies: [
-            "Laravel",
-            "Vue.js",
-            "REST API",
-            "MySQL",
-          ],
-          image:
-            "../assets/images/thumbnail-project-2-small.webp",
-          demo: "",
-          github: "",
-        },
-
-        {
-          id: 3,
-          title: "E-Commerce Platform",
-          description:
-            "An online commerce solution focused on products, customers, orders, and the operational side of an online store.",
-          technologies: [
-            "Laravel",
-            "Vue.js",
-            "MySQL",
-            "REST API",
-          ],
-          image:
-            "../assets/images/thumbnail-project-3-small.webp",
-          demo: "",
-          github: "",
-        },
-
-        {
-          id: 4,
-          title: "Educational Management System",
-          description:
-            "A management system for educational and academy workflows with structured users, roles, permissions, and administration.",
-          technologies: [
-            "Laravel",
-            "Vue.js",
-            "MySQL",
-            "RBAC",
-          ],
-          image:
-            "../assets/images/thumbnail-project-4-small.webp",
-          demo: "",
-          github: "",
-        },
-
-        {
-          id: 5,
-          title: "Warehouse & Inventory API",
-          description:
-            "A backend-focused inventory and warehouse API designed for structured data management and integration with frontend applications.",
-          technologies: [
-            "Laravel",
-            "REST API",
-            "MySQL",
-            "Authentication",
-          ],
-          image:
-            "../assets/images/thumbnail-project-5-small.webp",
-          demo: "",
-          github: "",
-        },
-
-        {
-          id: 6,
-          title: "Business & Marketplace Platform",
-          description:
-            "A business-oriented web platform focused on managing users, products or services, and core operational workflows.",
-          technologies: [
-            "Laravel",
-            "Vue.js",
-            "MySQL",
-            "JavaScript",
-          ],
-          image:
-            "../assets/images/thumbnail-project-6-small.webp",
-          demo: "",
-          github: "",
-        },
-      ],
+      projects: [],
+      projectsLoading: true,
     };
+  },
+
+  async mounted() {
+    try {
+      this.projects = await fetchAllProjects();
+    } catch (error) {
+      console.error("Failed to load projects:", error);
+    } finally {
+      this.projectsLoading = false;
+    }
   },
 
   methods: {
@@ -491,15 +396,10 @@ export default {
     },
 
     openCaseStudy(project) {
-      /*
-       * Temporary behavior.
-       *
-       * Later we can replace this with:
-       * - Vue Router route
-       * - Project modal
-       * - Dedicated Case Study page
-       */
-      console.log("Opening case study:", project.title);
+      this.$router.push({
+        name: "project",
+        params: { slug: project.slug },
+      });
     },
   },
 };

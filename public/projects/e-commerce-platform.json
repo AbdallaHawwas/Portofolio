@@ -1,0 +1,21 @@
+{
+  "slug": "e-commerce-platform",
+  "id": 3,
+  "title": "E-Commerce Platform",
+  "description": "An online commerce solution focused on products, customers, orders, and the operational side of an online store.",
+  "technologies": ["Laravel", "Vue.js", "MySQL", "REST API"],
+  "images": [
+  ],
+  "demo": "",
+  "github": "",
+  "caseStudy": {
+    "overview": "A custom e-commerce platform designed for product catalog management, customer accounts, order processing, and store administration.",
+    "problem": "The business needed a tailored online store that could support their product structure, order workflows, and admin operations without relying on rigid off-the-shelf templates.",
+    "solution": "Built a Laravel backend with REST APIs and a Vue.js storefront and admin panel. The platform covers product management, cart and checkout flows, order tracking, and customer administration.",
+    "outcomes": [
+      "Custom product and order workflows aligned with business needs",
+      "Admin tools for catalog, customer, and order management",
+      "API-first design enabling future channel integrations"
+    ]
+  }
+}

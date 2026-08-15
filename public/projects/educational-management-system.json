@@ -1,0 +1,21 @@
+{
+  "slug": "educational-management-system",
+  "id": 4,
+  "title": "Educational Management System",
+  "description": "A management system for educational and academy workflows with structured users, roles, permissions, and administration.",
+  "technologies": ["Laravel", "Vue.js", "MySQL", "RBAC"],
+  "images": [
+  ],
+  "demo": "",
+  "github": "",
+  "caseStudy": {
+    "overview": "An educational management system for academies and training providers, with role-based access control and structured administration workflows.",
+    "problem": "Educational institutions needed a secure platform to manage students, instructors, courses, and permissions without overlapping access or manual coordination.",
+    "solution": "Implemented a Laravel application with RBAC, Vue.js interfaces, and modular domain services for users, courses, enrollments, and reporting. Permissions are enforced at both API and UI levels.",
+    "outcomes": [
+      "Granular role and permission management across user types",
+      "Structured workflows for academy administration",
+      "Secure, maintainable foundation for educational operations"
+    ]
+  }
+}
