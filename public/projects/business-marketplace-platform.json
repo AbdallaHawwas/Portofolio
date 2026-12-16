@@ -1,6 +1,6 @@
 {
   "slug": "business-marketplace-platform",
-  "id": 6,
+  "id": 7,
   "title": "Business & Marketplace Platform",
   "description": "A business-oriented web platform focused on managing users, products or services, and core operational workflows.",
   "technologies": ["Laravel", "Vue.js", "MySQL", "JavaScript"],
