@@ -1,6 +1,6 @@
 {
   "slug": "warehouse-inventory-api",
-  "id": 5,
+  "id": 6,
   "title": "Warehouse & Inventory API",
   "description": "A backend-focused inventory and warehouse API designed for structured data management and integration with frontend applications.",
   "technologies": ["Laravel", "REST API", "MySQL", "Authentication"],
