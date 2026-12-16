@@ -86,25 +86,25 @@
         </div>
 
         <div class="hero-text">
-          <span class="eyebrow">LARAVEL · VUE.JS · REST APIs</span>
-
-          <h1>
-            Hi, I'm
-            <span>Abdullah Hawwas</span>.
-            <br />
-            I build scalable web applications and business systems.
-          </h1>
+          <span class="eyebrow">BOOKING · PAYMENTS · SAAS APIs</span>
+          <h1>Senior PHP/Laravel Engineer</h1>
 
           <p>
-            I'm a Full-Stack Developer based in Egypt, specializing in
-            Laravel, Vue.js, REST APIs, SaaS applications, and custom
-            business systems. I turn complex business requirements into
-            reliable, maintainable web solutions.
+            I'm Abdullah Hawwas, a backend-focused engineer based in Egypt.
+            I build booking, rental, and payment systems with Laravel, MySQL,
+            and Redis, and work with Vue.js and Nuxt on the frontend.
           </p>
 
-          <a href="#contact" class="primary-button">
-            Contact Me
-          </a>
+          <div class="hero-actions">
+            <a href="#case-studies" class="primary-button">View Case Studies</a>
+            <a href="#contact" class="primary-button">Request CV</a>
+            <a
+              href="https://github.com/AbdallaHawwas/IMS-API"
+              class="primary-button"
+            >
+              View IMS API Code
+            </a>
+          </div>
         </div>
       </section>
 
@@ -153,11 +153,11 @@
       <hr class="hr-projects" />
 
       <!-- Projects -->
-      <section class="projects">
+      <section id="case-studies" class="projects">
         <div class="inline">
           <div>
             <span class="section-number">02</span>
-            <h2>Featured Projects</h2>
+            <h2>Selected Case Studies</h2>
           </div>
 
           <a href="#contact" class="text-button">
@@ -179,44 +179,12 @@
             class="project-card"
           >
             <div
+              v-if="project.image"
               class="thumbnail-project"
-              :id="`tp${project.id}`"
               :style="{
                 backgroundImage: `url(${project.image})`
               }"
             ></div>
-
-            <div class="overlay">
-              <div class="learn-more-overlay">
-                <a
-                  v-if="project.demo"
-                  :href="project.demo"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-button"
-                >
-                  View Project
-                </a>
-
-                <a
-                  v-if="project.github"
-                  :href="project.github"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-button"
-                >
-                  View Code
-                </a>
-
-                <button
-                  type="button"
-                  class="project-button"
-                  @click="openCaseStudy(project)"
-                >
-                  Read More
-                </button>
-              </div>
-            </div>
 
             <div class="project-content">
               <span class="project-number">
@@ -279,9 +247,8 @@
           <h2>Let's work together</h2>
 
           <p>
-            Have a business idea, existing application, or technical
-            challenge? I'd love to hear about it and discuss how I can
-            help turn it into a reliable web solution.
+            Hiring for a PHP or Laravel role? Get in touch to request
+            my CV or talk through any of the projects above.
           </p>
 
           <div class="contact-services">
@@ -571,7 +538,6 @@ header {
 
 .primary-button,
 .text-button,
-.project-button,
 .learn-more a,
 .learn-more button {
   border: 0;
@@ -584,9 +550,15 @@ header {
   text-underline-offset: 8px;
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-top: 10px;
+}
+
 .primary-button {
   display: inline-block;
-  margin-top: 10px;
 }
 
 /* ================================
@@ -720,10 +692,6 @@ hr {
   flex-wrap: wrap;
   gap: 25px;
   margin-top: 20px;
-}
-
-.overlay {
-  display: none;
 }
 
 /* ================================
@@ -924,35 +892,6 @@ footer h3 {
 
   .thumbnail-project {
     height: 400px;
-  }
-
-  .learn-more {
-    display: none;
-  }
-
-  .overlay {
-    position: absolute;
-    margin-top: -400px;
-    width: 530px;
-    height: 400px;
-    background-color: #000;
-    opacity: 0;
-    z-index: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: opacity 0.25s ease;
-  }
-
-  .learn-more-overlay {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .project-card:hover .overlay {
-    opacity: 0.85;
   }
 
   .contact {

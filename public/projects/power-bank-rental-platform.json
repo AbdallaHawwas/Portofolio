@@ -1,21 +1,25 @@
 {
   "slug": "power-bank-rental-platform",
-  "id": 2,
-  "title": "Power Bank Rental Platform",
-  "description": "A rental platform for managing power bank rental operations, users, transactions, and business workflows.",
-  "technologies": ["Laravel", "Vue.js", "REST API", "MySQL"],
-  "images": [
+  "id": 1,
+  "title": "Powerfull: Power Bank Rentals",
+  "description": "I built the Laravel API and Ionic Vue app for a power bank rental service in Egypt, including phone OTP, QR scanning, and push notifications.",
+  "technologies": [
+    "Laravel",
+    "Ionic Vue",
+    "Cordova",
+    "MySQL",
+    "Firebase"
   ],
+  "images": [],
   "demo": "",
   "github": "",
   "caseStudy": {
-    "overview": "A SaaS-style rental platform for power bank operations, covering user accounts, device inventory, rental transactions, and operational dashboards.",
-    "problem": "Managing power bank rentals across locations required tracking device status, user sessions, payments, and support workflows in one reliable system.",
-    "solution": "Developed a Laravel API with Vue.js admin and customer interfaces. The system handles rental sessions, device availability, transaction history, and business reporting with a modular service-oriented backend.",
+    "overview": "Powerfull lets customers find participating locations and rent power banks from self-service cabinets. I worked across the Laravel API and the Ionic Vue app for iOS and Android.",
+    "problem": "A customer needs to find a location, sign in by phone, identify the cabinet by QR code, and receive notifications during a rental.",
+    "solution": "I built the phone OTP, QR scanning, and push-notification flows. The Laravel API handles authentication and serves both mobile platforms; the app handles device-specific tasks such as camera scanning and notifications.",
     "outcomes": [
-      "Unified rental operations across users, devices, and transactions",
-      "Real-time visibility into device availability and rental status",
-      "Maintainable architecture supporting future feature expansion"
+      "Customers can find participating locations, sign in by phone, and scan a cabinet from the app.",
+      "The same Laravel API supports both iOS and Android."
     ]
   }
 }

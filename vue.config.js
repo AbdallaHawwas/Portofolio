@@ -7,7 +7,7 @@ module.exports = defineConfig({
   pages: {
     index: {
       entry: 'src/main.js',
-      title: 'Abdullah Hawwas | Full-Stack Developer',
+      title: 'Abdullah Hawwas | Senior PHP/Laravel Engineer',
     },
   },
 })
