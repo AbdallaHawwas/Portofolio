@@ -1,6 +1,6 @@
 {
   "slug": "educational-management-system",
-  "id": 4,
+  "id": 5,
   "title": "Educational Management System",
   "description": "A management system for educational and academy workflows with structured users, roles, permissions, and administration.",
   "technologies": ["Laravel", "Vue.js", "MySQL", "RBAC"],
