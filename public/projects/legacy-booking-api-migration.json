@@ -1,0 +1,22 @@
+{
+  "slug": "legacy-booking-api-migration",
+  "id": 2,
+  "title": "Legacy Booking API Migration",
+  "description": "I helped move booking functionality from Zend to Laravel one endpoint at a time, without waiting for a full rewrite.",
+  "technologies": [
+    "PHP",
+    "Zend",
+    "Laravel",
+    "Nuxt",
+    "REST APIs"
+  ],
+  "caseStudy": {
+    "overview": "An existing field-service booking platform was moving from Zend to Laravel while the frontend continued to serve customers.",
+    "problem": "Some booking endpoints already had Laravel equivalents, while others still depended on Zend. Switching the entire frontend at once could disrupt workflows that had not been migrated.",
+    "solution": "I compared the Zend and Laravel endpoints, switched frontend calls where Laravel behavior already matched, and migrated missing functionality where it did not. This let both backends coexist during the transition.",
+    "outcomes": [
+      "Frontend calls could move to Laravel incrementally.",
+      "Booking flows that were not ready to migrate could continue using Zend."
+    ]
+  }
+}
