@@ -36,15 +36,6 @@ export const additional = [
   { id: "wadimall", name: "WadiMall", kind: "E-commerce", source: "Mostaql",
     description: "I contributed to a WordPress dropshipping storefront that imports products from Taager.",
     links: listing(mostaql + "2149587-موقع-wadimall") },
-  { id: "wazone", name: "Wazone", kind: "Messaging platform", source: "Mostaql",
-    description: "A responsive Arabic and English WhatsApp messaging platform with right-to-left and left-to-right layouts, Salla webhooks, and API pages.",
-    links: listing(mostaql + "1162503-منصة-وازون-لارسال-رسائل-الواتساب") },
-  { id: "little-pet", name: "Little Pet", kind: "Service site", source: "Mostaql",
-    description: "A veterinary service and request site built with shared PHP templates.",
-    links: listing(mostaql + "1023990-little-pet") },
-  { id: "axis-food", name: "Axis Food", kind: "Product catalog", source: "Mostaql",
-    description: "A custom WordPress catalog that lets visitors browse food products without an online checkout.",
-    links: listing(mostaql + "1022785-موقع-أكسيس-فود") },
   { id: "vehicle-renting-system", name: "Vehicle Renting System", kind: "Rental software", source: "Upwork",
     description: "A vehicle rental system built with Laravel, Vue, TypeScript, and MySQL.",
     links: listing(upwork, "View Upwork portfolio") },
@@ -54,14 +45,6 @@ export const additional = [
 ];
 
 const examples = [
-  ["blog", "Blog editor", "Vue · Laravel", "luftborn",
-    "A small publishing exercise with a post list, reader and editing forms.",
-    "The list shows a short preview and author. Opening a post loads its full text by ID. The editor uses the same record to prefill the title and body.",
-    "The new post screen asks signed-out visitors to log in. The category section is unfinished. These local frontend captures use simulated API responses and original replacement artwork."],
-  ["images", "Image resizing API", "Express · Sharp", "Image-Proccessing-API",
-    "An API exercise that turns one source image into reusable thumbnails.",
-    "The conversion route accepts a filename, width and height. Sharp resizes the source and encodes a PNG on the first request.",
-    "The output name includes both dimensions and the original filename. Repeating the same request reads that thumbnail from disk. The example below is a real 480 × 288 response from a local run with original artwork."],
   ["invoices", "Invoice management API", "Laravel · Sanctum", "IMS-API",
     "A demo API for businesses, clients, invoices and payment records.",
     "The first version of the API separates business and client records from invoices. A dedicated route returns a PDF for a selected invoice.",
@@ -93,9 +76,6 @@ additional.unshift({
 export const archiveNotes = {
   vivamix:["A visitor signs in before buying digital goods. Game cards and coupons put the emphasis on choosing the right digital item, with no shipping step for a physical parcel.", "Blade renders the storefront. SMS and payment integration extend the experience beyond browsing the catalog."],
   wadimall:["Product information starts in Taager and is imported into a WordPress storefront. Customers can browse the imported selection in the shop.", "My contribution focused on a dropshipping site. The supplier catalog and customer-facing product pages play separate roles."],
-  wazone:["The interface supports Arabic and English. Switching languages changes the reading direction as well as the labels used for messaging.", "On narrow screens the placement of actions and the alignment of text both matter, particularly when a phone number appears alongside Arabic text."],
-  "little-pet":["The homepage introduces pet care and offers a route into services. Visitors can open the services menu to explore care and visit options.", "The public PHP version shares its navigation and footer across pages. Several secondary pages contain only that shared layout. The screenshots show the local version with original replacement illustrations."],
-  "axis-food":["The site lets visitors explore a food range and compare products. The product page is the destination, with no basket or online payment step.", "The custom WordPress catalog centres on presenting the range. This is a browsing experience for visitors researching products."],
   "vehicle-renting-system":["A rental combines a vehicle choice with a time period. The interface needs to keep both visible as a customer moves from browsing to booking.", "The project spans a Vue and TypeScript frontend and a Laravel backend with MySQL. The illustration outlines the rental journey."],
   "real-estate-broker":["This platform is designed for Arabic-speaking real estate brokers. Property information combines right-to-left text with numeric details such as areas and prices.", "PHP and Laravel provide the application layer, with MySQL for the underlying records."],
 };

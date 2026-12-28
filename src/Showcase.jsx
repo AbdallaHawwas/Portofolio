@@ -5,8 +5,6 @@ const captures = {
   daftar:["Dashboard","Products","Sales","Purchases","Stock by warehouse","Customers and suppliers","Cash and banks","Accounts","Reports","Company settings","Dark theme","Sign in"],
   admin:["Dashboard","Store analytics","Products","Create product","Marketing channels","Contact channels"].flatMap(name=>[name+" · Arabic",name+" · English"]),
   amna:["Checkout","Empty cart","Sign in","Registration","Forgot password","Reset password","Contact"].flatMap(name=>[name+" · Arabic",name+" · English"]),
-  blog:["Home","Post list","Post reader","Empty categories","Sign in","Registration","Sign-in prompt","Editor account","Create post","Edit post","Empty post list","Post created","Edit saved"],
-  "little-pet":["Home","Services menu","Shared secondary page"],
 };
 const icons = {
   invoices:"M113 38H207V160L195 150L183 160L171 150L159 160L147 150L135 160L123 150L113 160Z M131 65H189M131 84H166M131 119H189",
@@ -14,8 +12,6 @@ const icons = {
   storefront:"M100 78H220L230 156H90Z M132 98V64A28 28 0 0 1 188 64V98",
   vivamix:"M100 61H220L247 134Q241 159 219 143L193 117H128L101 143Q76 159 73 134Z M117 76V105M103 91H131M194 87H196M213 97H215",
   wadimall:"M81 66L160 33L239 66V134L160 167L81 134Z M81 66L160 101L239 66M160 101V167M122 49L200 82V114",
-  wazone:"M83 46H237V133H144L103 161V133H83Z M114 78H206M114 101H179",
-  "axis-food":"M160 157Q58 128 97 65Q119 46 160 70Q201 46 223 65Q262 128 160 157ZM160 70Q161 24 203 29Q204 59 160 70",
   "vehicle-renting-system":"M77 130V95L101 91L124 57H192L219 91L243 98V130H224M189 130H133M98 130H77M101 91H219M160 57V91M98 130a17 17 0 1 0 34 0a17 17 0 1 0 -34 0M190 130a17 17 0 1 0 34 0a17 17 0 1 0 -34 0",
   "real-estate-broker":"M75 97L160 32L245 97M100 79V159H220V79M141 159V111H179V159",
 };
@@ -30,7 +26,7 @@ function Fashion({style=0,tone="Clay"}){
 }
 export function Cover({id}){
   if(id==="amna") return <img loading="lazy" alt="" src={screen("admin2.webp")}/>;
-  if(captures[id] || id==="images")return <img loading="lazy" alt="" src={screen(id==="images"?"field.png":(id==="little-pet"?"pet":id)+"0.webp")}/>;
+  if(captures[id])return <img loading="lazy" alt="" src={screen(id+"0.webp")}/>;
   const [bg,accent]=[["#243c36","#d9ff72"],["#322f44","#efb097"],["#27354c","#a6d9f3"]][Object.keys(icons).indexOf(id)%3];
   return <svg viewBox="0 0 320 200" aria-hidden="true">
     <rect width="320" height="200" fill={bg}/>
@@ -58,8 +54,8 @@ export default function Showcase({id}){
 
   const [collection,setCollection]=useState(id==="amna"?"admin":id);
   const labels=captures[collection];
-  if(!labels)return <figure className="poster"><Cover id={id}/><figcaption>{id==="images"?"Local API output · Original test illustration":"Project illustration"}</figcaption></figure>;
-  const src=screen((id==="little-pet"?"pet":collection)+index+(mobile?"m":"")+".webp");
+  if(!labels)return <figure className="poster"><Cover id={id}/><figcaption>Project illustration</figcaption></figure>;
+  const src=screen(collection+index+(mobile?"m":"")+".webp");
   return <><section className="gallery">
     <h2>Local screenshots</h2>
     {id==="amna" && <div role="group" aria-label="AMNA gallery">
@@ -72,8 +68,6 @@ export default function Showcase({id}){
       admin:"Filament admin panel running locally with fictional products, orders and a demo administrator. No live integrations are connected.",
       amna:"Locally rendered storefront components with simulated checkout data. The surrounding site navigation is omitted.",
       daftar:"Local React frontend with simulated business records and API responses.",
-      blog:"Local Vue frontend with simulated API responses and original replacement artwork.",
-      "little-pet":"Local PHP templates with original replacement illustrations.",
     })[collection]}</p>
     <label>Screen<select value={index} onChange={e=>select(Number(e.target.value))}>{labels.map((name,i)=><option key={name} value={i}>{name}</option>)}</select></label>
     {["Desktop","Mobile"].map((s,i)=><button key={s} aria-pressed={mobile===!!i} onClick={()=>resize(!!i)}>{s}</button>)}

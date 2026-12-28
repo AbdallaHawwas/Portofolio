@@ -7,8 +7,8 @@ import { featured, additional } from './src/projects.js';
 test('the catalog has unique project IDs, with the three case studies featured', () => {
   const projects = [...featured, ...additional];
   assert.deepEqual(featured.map(({ id }) => id), ['rafed', 'octopuspro', 'powerfull']);
-  assert.equal(projects.length, 17);
-  assert.equal(new Set(projects.map(({ id }) => id)).size, 17);
+  assert.equal(projects.length, 12);
+  assert.equal(new Set(projects.map(({ id }) => id)).size, 12);
   assert.ok(projects.some(({ id }) => id === 'vehicle-renting-system'));
   assert.ok(projects.every(({ id, name }) => /^[a-z0-9-]+$/.test(id) && !/rentality|misbah/i.test(name)));
 });
@@ -36,7 +36,7 @@ test('each project has enough copy for its detail page and linked sources use HT
 });
 
 test('the screenshot galleries have desktop and mobile variants', () => {
-  for (const [prefix, count] of [['blog', 13], ['pet', 3], ['daftar', 12], ['amna', 14], ['admin', 12]]) {
+  for (const [prefix, count] of [['daftar', 12], ['amna', 14], ['admin', 12]]) {
     for (let i = 0; i < count; i++) {
       for (const suffix of ['', 'm']) {
         const data = readFileSync(new URL('./src/screens/' + prefix + i + suffix + '.webp', import.meta.url));
