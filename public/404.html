@@ -1,19 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Abdullah Hawwas | Senior PHP/Laravel Engineer</title>
-    <script>
-      var pathSegmentsToKeep = 1;
-      var location = window.location;
-      location.replace(
-        location.protocol + '//' + location.hostname + (location.port ? ':' + location.port : '') +
-        location.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') + '/?/' +
-        location.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
-        (location.search ? '&' + location.search.slice(1).replace(/&/g, '~and~') : '') +
-        location.hash
-      );
-    </script>
-  </head>
-  <body></body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio page moved | Abdullah Hawwas</title>
+</head>
+<body>
+<main><h1>This portfolio page has moved.</h1><p><a href="/Portofolio/#case-studies">Browse the new portfolio</a></p></main>
+<script>
+(function () {
+  const route = location.pathname.match(/^\/Portofolio\/projects\/([\w-]+)\/?$/);
+  location.replace(route ? '/Portofolio/?legacy-project=' + encodeURIComponent(route[1]) : '/Portofolio/#case-studies');
+})();
+</script>
+</body>
 </html>

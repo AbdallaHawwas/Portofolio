@@ -1,47 +1,61 @@
-name: Deploy to GitHub Pages
+name: Build and deploy portfolio
 
 on:
   push:
+  pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment: github-pages
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
-          cache: yarn
-
-      - run: yarn install --frozen-lockfile
-      - run: yarn build
-        env:
-          VUE_APP_EMAILJS_SERVICE_ID: ${{ secrets.VUE_APP_EMAILJS_SERVICE_ID }}
-          VUE_APP_EMAILJS_TEMPLATE_ID: ${{ secrets.VUE_APP_EMAILJS_TEMPLATE_ID }}
-          VUE_APP_EMAILJS_PUBLIC_KEY: ${{ secrets.VUE_APP_EMAILJS_PUBLIC_KEY }}
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
 
   deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: portfolio-pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build Pages with the existing EmailJS configuration
+        env:
+          VITE_EMAILJS_SERVICE_ID: ${{ secrets.VUE_APP_EMAILJS_SERVICE_ID }}
+          VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VUE_APP_EMAILJS_TEMPLATE_ID }}
+          VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VUE_APP_EMAILJS_PUBLIC_KEY }}
+        run: |
+          if [[ -z "$VITE_EMAILJS_SERVICE_ID" || -z "$VITE_EMAILJS_TEMPLATE_ID" || -z "$VITE_EMAILJS_PUBLIC_KEY" ]]; then
+            echo "::error::Missing EmailJS configuration in github-pages"
+            exit 1
+          fi
+          npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
       - uses: actions/deploy-pages@v4
         id: deployment
