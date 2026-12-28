@@ -14,7 +14,7 @@ npm run build
 npm run preview
 ```
 
-Vite uses the GitHub Pages repository path `/Portofolio/`. The built output is `dist/`. Project sections use anchors so they can be bookmarked on static hosting. `public/404.html` redirects old supported project links.
+Vite uses the GitHub Pages repository path `/Portofolio/`. The built output is `dist/`. Vite emits one HTML entry per project under `projects/<id>/`. The build checks each route and its asset URLs. Home sections retain their anchors. `public/404.html` redirects old supported project links.
 
 ## GitHub Pages
 
@@ -25,3 +25,7 @@ Review the branch before merging. No third-party credentials are required to bui
 ## Project content and images
 
 Add an entry to the central project list when its title, role and source are confirmed. Keep official product references separate from personal contributions. Use only approved screenshots; remove customer data and private system details before publishing.
+
+The Blog editor gallery shows the public luftborn frontend running locally with synthetic API responses. The Little Pet gallery shows local PHP templates. Both use original replacement art. Identical secondary pages share one capture. The image resizing example is a PNG returned by the local conversion route. AMNA shows isolated storefront components with synthetic data, followed by an independent shopping bag demo. Daftar shows the local React UI with a simulated API. No private repository code or live customer data is bundled. The remaining project artwork is illustrative.
+
+To add a detail page, update `src/projects.js`, choose artwork in `src/Showcase.jsx` and update the catalog tests. Vite emits the route from the catalog automatically.

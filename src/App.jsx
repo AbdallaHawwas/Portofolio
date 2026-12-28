@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
-import { additional, featured } from "./projects.js";
+import Showcase, { Cover } from "./Showcase.jsx";
+import { additional, featured, catalog, archiveNotes } from "./projects.js";
 
 const github = "https://github.com/AbdallaHawwas";
 const linkedin = "https://www.linkedin.com/in/abdullah-mustafa-hawwas-935667205/";
@@ -76,40 +77,55 @@ function CaseCard({ project }) {
       <ul className="tags" aria-label="Technologies">
         {project.stack.map(tech => <li key={tech}>{tech}</li>)}
       </ul>
-      <details>
-        <summary>Read case study</summary>
-        <div className="case-detail">
-          <h4>What I did</h4><p>{project.contribution}</p>
-          <h4>Technical decision</h4><p>{project.decision}</p>
-          <ProjectLinks project={project} />
-        </div>
-      </details>
+      <StudyLink project={project}/>
     </div>
   </article>;
 }
 
+const base = import.meta.env.BASE_URL;
+const url = project => base + "projects/" + project.id + "/";
+
+function StudyLink({project}) {
+  return <a className="study-link" href={url(project)}>View project <span className="sr-only">{project.name}</span> <Arrow/></a>;
+}
+
+function Detail({project:p}) {
+  const next=catalog[(catalog.indexOf(p)+1)%catalog.length];
+  const [flow,detail]=archiveNotes[p.id] || [p.contribution || p.flow,p.decision || p.detail];
+  return <main className="wrap study">
+    <a href={base+"#project-"+p.id}>← All work</a>
+    <p className="overline">{p.source || "Case study"} / {p.kind}</p>
+    <h1>{p.name}</h1>
+    <p className="lead">{p.description || p.summary}</p>
+    <div className="notes">
+      <section><h2>{p.art?"My contribution":"How it works"}</h2><p>{flow}</p></section>
+      <section><h2>{p.art?"Technical decision":"Project details"}</h2><p>{detail}</p></section>
+    </div>
+    {p.art?<figure className={"case-art "+p.art}><Artwork kind={p.art}/><figcaption>Workflow illustration</figcaption></figure>:<Showcase id={p.id}/>}
+    <ProjectLinks project={p}/>
+    <footer><a href={base+"#projects"}>Project index</a><a href={url(next)}>Next · {next.name} <Arrow/></a></footer>
+  </main>
+}
+
 export default function App() {
+  const slug=window.location.pathname.match(/\/projects\/([\w-]+)\/?$/)?.[1];
+  const selected=catalog.find(p=>p.id===slug);
   useEffect(() => {
-    const jumpToHash = () => {
-      const target = document.getElementById(window.location.hash.slice(1));
-      if (!target) return;
-      if (target.matches(".case-card")) {
-        target.querySelector("details")?.setAttribute("open", "");
-      }
-      target.scrollIntoView();
-    };
-    const legacyProject = new URLSearchParams(window.location.search).get("legacy-project");
-    if (legacyProject !== null) {
-      const redirects = new Map([
-        ["power-bank-rental-platform", "#project-powerfull"],
-        ["legacy-booking-api-migration", "#project-octopuspro"],
+    const legacy = new URLSearchParams(location.search).get("legacy-project");
+    if (legacy !== null) {
+      const aliases = new Map([
+        ["power-bank-rental-platform","powerfull"],
+        ["legacy-booking-api-migration","octopuspro"],
+        ["vehicle-rental-booking-platform","vehicle-renting-system"],
       ]);
-      window.history.replaceState(null, "", window.location.pathname + (redirects.get(legacyProject) || "#case-studies"));
+      const match=catalog.find(p=>p.id===(aliases.get(legacy)||legacy));
+      location.replace(match?url(match):base+"#case-studies");
+      return;
     }
-    jumpToHash();
-    window.addEventListener("hashchange", jumpToHash);
-    return () => window.removeEventListener("hashchange", jumpToHash);
-  }, []);
+    if(selected)document.title=selected.name+" | Abdullah Hawwas";
+    else document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, [selected]);
+  if(selected)return <Detail project={selected}/>;
 
   const sections = [
     ["#case-studies", "Case studies"],
@@ -120,7 +136,7 @@ export default function App() {
     <>
       <a className="skip-link" href="#content">Skip to content</a>
       <header className="site-header wrap">
-        <a className="brand" href="#" aria-label="Abdullah Hawwas, home">
+        <a className="brand" href="#">
           <span className="monogram" aria-hidden="true">AH<span>.</span></span>
           <span>Abdullah Hawwas</span>
         </a>
@@ -146,7 +162,7 @@ export default function App() {
               <div><span>02</span><p>MySQL <em>/</em> Redis</p></div>
               <div><span>03</span><p>Vue <em>/</em> Nuxt <em>/</em> Ionic</p></div>
             </div>
-            <a href={github + "/IMS-API"}>Browse a public Laravel API <Arrow up /></a>
+            <a href={github + "/IMS-API"}>Browse a Laravel demo API <Arrow up /></a>
           </aside>
         </section>
         <section className="section wrap" id="case-studies" aria-labelledby="case-heading">
@@ -159,13 +175,14 @@ export default function App() {
         <section className="section wrap" id="projects" aria-labelledby="projects-heading">
           <div className="section-heading">
             <div><p className="overline section-number">02 / PROJECT INDEX</p><h2 id="projects-heading">More work</h2></div>
-            <p>Selected client projects from Mostaql and Upwork.</p>
+            <p>Client work, API exercises and interactive demos.</p>
           </div>
           <div className="project-list">
             {additional.map(project => (
               <article className="work-row" key={project.id} id={"project-" + project.id}>
+                <a className="thumb" href={url(project)} aria-label={"Explore "+project.name}><Cover id={project.id}/></a>
                 <div><p className="overline">{project.source} / {project.kind}</p><h3>{project.name}</h3></div>
-                <div><p>{project.description}</p><ProjectLinks project={project} /></div>
+                <div><p>{project.description}</p><StudyLink project={project}/></div>
               </article>
             ))}
           </div>

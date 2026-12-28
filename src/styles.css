@@ -117,3 +117,35 @@ summary { cursor: pointer; font-weight: 760; font-size: .89rem; }
   .case-body { padding: 16px; }
   .work-row { grid-template-columns: 1fr; gap: 7px; }
 }
+
+.sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.study-link {display:inline-block;font-weight:700;margin-top:16px}
+.work-row {grid-template-columns:22% 31% 1fr;align-items:center;gap:3%;padding-block:26px}
+.thumb {display:block;aspect-ratio:1.6;border-radius:12px;overflow:hidden}
+.thumb img,.thumb svg {width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .25s}
+.thumb:hover img,.thumb:hover svg {transform:scale(1.04)}
+.study {max-width:980px;padding-block:40px;line-height:1.6;overflow-wrap:anywhere}
+.study .overline {margin-top:64px}
+.study h1 {font-size:clamp(2.4rem,6vw,5rem);letter-spacing:-.055em}
+.study h2 {letter-spacing:-.03em;font-size:1.45rem;margin-bottom:10px}
+.lead {font-size:clamp(1.2rem,2vw,1.6rem);max-width:44em}
+.notes,.demo {display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:38px 0;border-top:1px solid var(--line);padding-top:28px}
+.study figure {margin:18px 0;text-align:center}
+.study figcaption {padding:10px;font:14px/1.5 var(--mono)}
+.study .case-art {height:auto;display:block}
+.study .case-art svg,.poster svg,.poster img {display:block;width:100%;max-width:580px;margin:auto;border-radius:14px}
+.study .case-art figcaption {background:var(--ink);color:white}
+.study footer {display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;margin-top:50px;padding-top:22px;border-top:1px solid var(--line)}
+.gallery,.demo {border-radius:18px;background:var(--card);padding:clamp(14px,3vw,32px);border:1px solid var(--line)}
+.demo svg {width:100%;border-radius:12px;align-self:center}
+.demo label,.gallery label {display:block;margin:14px 0;font-weight:600}
+.study select,.study button {background:white;color:var(--ink);margin:4px;padding:10px;border-radius:8px;border:1px solid var(--muted);font:inherit;cursor:pointer;max-width:100%;min-width:44px}
+.study button[aria-pressed=true],.demo button {background:var(--ink);color:var(--acid)}
+.gallery img {display:block;max-width:100%;margin:auto}
+@media(max-width:720px){
+  .work-row,.notes,.demo {grid-template-columns:minmax(0,1fr);gap:15px}
+  .study select {display:block;margin-inline:0}
+  .study .overline {margin-top:36px}
+}
+@media(prefers-reduced-motion:reduce){.thumb img,.thumb svg {transition:none}}
+.stepper {display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:12px}
