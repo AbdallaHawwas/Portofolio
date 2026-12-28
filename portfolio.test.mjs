@@ -36,7 +36,7 @@ test('each project has enough copy for its detail page and linked sources use HT
 });
 
 test('the screenshot galleries have desktop and mobile variants', () => {
-  for (const [prefix, count] of [['blog', 13], ['pet', 3], ['daftar', 12], ['amna', 14]]) {
+  for (const [prefix, count] of [['blog', 13], ['pet', 3], ['daftar', 12], ['amna', 14], ['admin', 12]]) {
     for (let i = 0; i < count; i++) {
       for (const suffix of ['', 'm']) {
         const data = readFileSync(new URL('./src/screens/' + prefix + i + suffix + '.webp', import.meta.url));

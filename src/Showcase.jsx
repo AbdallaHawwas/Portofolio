@@ -3,6 +3,7 @@ const files = import.meta.glob("./screens/*", {eager:true, import:"default"});
 const screen = name => files["./screens/"+name];
 const captures = {
   daftar:["Dashboard","Products","Sales","Purchases","Stock by warehouse","Customers and suppliers","Cash and banks","Accounts","Reports","Company settings","Dark theme","Sign in"],
+  admin:["Dashboard","Store analytics","Products","Create product","Marketing channels","Contact channels"].flatMap(name=>[name+" · Arabic",name+" · English"]),
   amna:["Checkout","Empty cart","Sign in","Registration","Forgot password","Reset password","Contact"].flatMap(name=>[name+" · Arabic",name+" · English"]),
   blog:["Home","Post list","Post reader","Empty categories","Sign in","Registration","Sign-in prompt","Editor account","Create post","Edit post","Empty post list","Post created","Edit saved"],
   "little-pet":["Home","Services menu","Shared secondary page"],
@@ -28,7 +29,7 @@ function Fashion({style=0,tone="Clay"}){
   </svg>
 }
 export function Cover({id}){
-  if(id==="amna") return <Fashion/>;
+  if(id==="amna") return <img loading="lazy" alt="" src={screen("admin2.webp")}/>;
   if(captures[id] || id==="images")return <img loading="lazy" alt="" src={screen(id==="images"?"field.png":(id==="little-pet"?"pet":id)+"0.webp")}/>;
   const [bg,accent]=[["#243c36","#d9ff72"],["#322f44","#efb097"],["#27354c","#a6d9f3"]][Object.keys(icons).indexOf(id)%3];
   return <svg viewBox="0 0 320 200" aria-hidden="true">
@@ -55,17 +56,25 @@ function Shop(){
 export default function Showcase({id}){
   const [index,select]=useState(0),[mobile,resize]=useState(false);
 
-  const labels=captures[id];
+  const [collection,setCollection]=useState(id==="amna"?"admin":id);
+  const labels=captures[collection];
   if(!labels)return <figure className="poster"><Cover id={id}/><figcaption>{id==="images"?"Local API output · Original test illustration":"Project illustration"}</figcaption></figure>;
-  const src=screen((id==="little-pet"?"pet":id)+index+(mobile?"m":"")+".webp");
+  const src=screen((id==="little-pet"?"pet":collection)+index+(mobile?"m":"")+".webp");
   return <><section className="gallery">
     <h2>Local screenshots</h2>
+    {id==="amna" && <div role="group" aria-label="AMNA gallery">
+      {["admin","amna"].map(key=><button key={key} aria-pressed={key===collection}
+        onClick={()=>{setCollection(key);select(0)}}>
+        {key==="admin"?"Admin panel":"Storefront"}
+      </button>)}
+    </div>}
     <p>{({
+      admin:"Filament admin panel running locally with fictional products, orders and a demo administrator. No live integrations are connected.",
       amna:"Locally rendered storefront components with simulated checkout data. The surrounding site navigation is omitted.",
       daftar:"Local React frontend with simulated business records and API responses.",
       blog:"Local Vue frontend with simulated API responses and original replacement artwork.",
       "little-pet":"Local PHP templates with original replacement illustrations.",
-    })[id]}</p>
+    })[collection]}</p>
     <label>Screen<select value={index} onChange={e=>select(Number(e.target.value))}>{labels.map((name,i)=><option key={name} value={i}>{name}</option>)}</select></label>
     {["Desktop","Mobile"].map((s,i)=><button key={s} aria-pressed={mobile===!!i} onClick={()=>resize(!!i)}>{s}</button>)}
     <div className="stepper">

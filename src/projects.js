@@ -88,7 +88,7 @@ additional.unshift({
   id:"amna", name:"AMNA Store", kind:"Next.js · Laravel · Filament", source:"Store in development",
   description:"An Arabic and English fashion storefront with a Laravel commerce API and a Filament back office.",
   flow:"A shopper chooses a variant and quantity. Checkout requests a quote for the items and shipping region, shows available delivery rates and updates the total before cash-on-delivery confirmation.",
-  detail:"Laravel manages commerce and content in MySQL. The back office handles product variants, shipping rates, coupons and order fulfilment. The separate shopping bag demo below uses sample prices and runs entirely in your browser.",
+  detail:"Laravel manages commerce and content in MySQL. In Filament, the team can compare paid sales and order trends, manage product variants and configure marketing and contact channels. The separate shopping bag demo below uses sample prices and runs entirely in your browser.",
 });
 export const archiveNotes = {
   vivamix:["A visitor signs in before buying digital goods. Game cards and coupons put the emphasis on choosing the right digital item, with no shipping step for a physical parcel.", "Blade renders the storefront. SMS and payment integration extend the experience beyond browsing the catalog."],
