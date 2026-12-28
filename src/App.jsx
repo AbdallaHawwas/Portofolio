@@ -1,3 +1,4 @@
+import ContactForm from "./ContactForm.jsx";
 import React, { useEffect } from "react";
 import Showcase, { Cover } from "./Showcase.jsx";
 import { additional, featured, catalog, archiveNotes } from "./projects.js";
@@ -188,12 +189,14 @@ export default function App() {
           </div>
         </section>
         <section className="contact wrap" id="contact" aria-labelledby="contact-heading">
-          <div><p className="overline">03 / CONTACT</p><h2 id="contact-heading">Let’s talk.</h2><p>Ask for my CV or get in touch about a project.</p></div>
+          <div className="contact-copy"><p className="overline">03 / CONTACT</p><h2 id="contact-heading">Let’s talk.</h2><p>Ask for my CV or get in touch about a project.</p>
           <div className="contact-actions">
             <a className="button accent" href={cvLink}>Request CV on WhatsApp <Arrow up /></a>
             <a href={linkedin}>LinkedIn <Arrow up /></a>
             <a href={github}>GitHub <Arrow up /></a>
           </div>
+          </div>
+          <ContactForm />
         </section>
       </main>
       <footer className="site-footer wrap"><span>Abdullah Hawwas</span><a href="#">Back to top ↑</a></footer>

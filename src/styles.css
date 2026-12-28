@@ -149,3 +149,19 @@ summary { cursor: pointer; font-weight: 760; font-size: .89rem; }
 }
 @media(prefers-reduced-motion:reduce){.thumb img,.thumb svg {transition:none}}
 .stepper {display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:12px}
+
+.contact {align-items:flex-start;gap:36px}
+.contact-copy,.contact-form {flex:1 1 340px;min-width:0}
+.contact-actions {margin-top:24px}
+.contact-form {display:grid;gap:16px}
+.contact-form label {display:grid;gap:7px;font-size:.9rem;font-weight:600}
+.contact-form input,.contact-form textarea {
+  min-width:0;width:100%;padding:12px 14px;border:1px solid #919e92;
+  background:#303632;color:white;border-radius:8px;
+  font-family:inherit;font-weight:400;font-size:1rem;line-height:1.45;
+}
+.contact-form textarea {resize:vertical}
+.contact-form :focus-visible {outline:2px solid var(--acid);outline-offset:3px}
+.contact-form button {justify-self:start;cursor:pointer;border:0;font-family:inherit}
+.contact-form button:disabled {opacity:.72;cursor:default}
+.contact-form p:empty {display:none}

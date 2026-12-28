@@ -29,3 +29,7 @@ Add an entry to the central project list when its title, role and source are con
 The Blog editor gallery shows the public luftborn frontend running locally with synthetic API responses. The Little Pet gallery shows local PHP templates. Both use original replacement art. Identical secondary pages share one capture. The image resizing example is a PNG returned by the local conversion route. AMNA shows a locally running Filament panel with fictional records and a generic avatar, plus isolated storefront components with synthetic data, followed by an independent shopping bag demo. Daftar shows the local React UI with a simulated API. No private repository code or live customer data is bundled. The remaining project artwork is illustrative.
 
 To add a detail page, update `src/projects.js`, choose artwork in `src/Showcase.jsx` and update the catalog tests. Vite emits the route from the catalog automatically.
+
+## Contact form
+
+The main-only Pages job uses the existing github-pages secrets VUE_APP_EMAILJS_SERVICE_ID, VUE_APP_EMAILJS_TEMPLATE_ID and VUE_APP_EMAILJS_PUBLIC_KEY. PR builds receive no email configuration. For local testing, set VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID and VITE_EMAILJS_PUBLIC_KEY in .env.local and restart Vite. Use only browser-safe public values. The EmailJS template receives from_name, from_email, reply_to and message.

@@ -45,3 +45,16 @@ test('the screenshot galleries have desktop and mobile variants', () => {
     }
   }
 });
+
+test('the contact form preserves the EmailJS reply address and template fields', async () => {
+  const { templateParams } = await import('./src/contact.js');
+  const fields = new URLSearchParams({name:' Demo ', email:'demo@example.test', message:' أهلاً '});
+  assert.deepEqual(templateParams(fields), {
+    from_name:'Demo', from_email:'demo@example.test', reply_to:'demo@example.test', message:'أهلاً'
+  });
+  for (const key of ['name','email','message']) {
+    const invalid = new URLSearchParams(fields);
+    invalid.set(key, '   ');
+    assert.equal(templateParams(invalid), null);
+  }
+});

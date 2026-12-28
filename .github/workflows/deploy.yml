@@ -21,17 +21,13 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     concurrency:
@@ -41,5 +37,25 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build Pages with the existing EmailJS configuration
+        env:
+          VITE_EMAILJS_SERVICE_ID: ${{ secrets.VUE_APP_EMAILJS_SERVICE_ID }}
+          VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VUE_APP_EMAILJS_TEMPLATE_ID }}
+          VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VUE_APP_EMAILJS_PUBLIC_KEY }}
+        run: |
+          if [[ -z "$VITE_EMAILJS_SERVICE_ID" || -z "$VITE_EMAILJS_TEMPLATE_ID" || -z "$VITE_EMAILJS_PUBLIC_KEY" ]]; then
+            echo "::error::Missing EmailJS configuration in github-pages"
+            exit 1
+          fi
+          npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
       - uses: actions/deploy-pages@v4
         id: deployment
